@@ -1,0 +1,3648 @@
+
+<!doctype html>
+<html lang="de" class="no-js">
+  <head>
+<meta name="robots" content="noindex">
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="B(n;p;k), kumulierte Wahrscheinlichkeiten, E(X)=n·p.">
+      
+      
+      
+        <link rel="canonical" href="https://ttznk6frvd-alt.github.io/mathesis/stochastik/bernoulli-kette-und-binomialverteilung/">
+      
+      
+        <link rel="prev" href="../zufallsgroessen-erwartungswert-varianz-standardabweichung/">
+      
+      
+        <link rel="next" href="../hypothesentests/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Bernoulli-Kette und Binomialverteilung - Mathesis</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+    
+      <link rel="stylesheet" href="../../assets/wiki.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#bernoulli-kette-und-binomialverteilung" class="md-skip">
+          Zum Inhalt
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Kopfzeile">
+    <a href="../.." title="Mathesis" class="md-header__button md-logo" aria-label="Mathesis" data-md-component="logo">
+      
+  <img src="../../assets/zeichen_dunkel.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mathesis
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Bernoulli-Kette und Binomialverteilung
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dunkle Ansicht"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dunkle Ansicht" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Helle Ansicht"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Helle Ansicht" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Suche" placeholder="Suche" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Suche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Zurücksetzen" aria-label="Zurücksetzen" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Suche wird initialisiert
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Hauptnavigation" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Start
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../analysis/funktionen-und-ihre-eigenschaften/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Analysis
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../geometrie/vektoren-und-rechenoperationen/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Geometrie
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../grundbegriffe-der-wahrscheinlichkeit/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Stochastik
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../mittelstufe/potenzen-und-wurzeln/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Mittelstufe
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../aufgaben/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Aufgaben
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../klausuren/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Klausuren
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../artikel/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Nachschlagen
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+  
+    
+    <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+      <div class="md-sidebar__scrollwrap">
+        <div class="md-sidebar__inner">
+          
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Mathesis" class="md-nav__button md-logo" aria-label="Mathesis" data-md-component="logo">
+      
+  <img src="../../assets/zeichen_dunkel.png" alt="logo">
+
+    </a>
+    Mathesis
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Analysis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grundlagen Funktionen
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Grundlagen Funktionen
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/funktionen-und-ihre-eigenschaften/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Funktionen und ihre Eigenschaften
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/loesen-von-gleichungen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lösen von Gleichungen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/ganzrationale-funktionen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ganzrationale Funktionen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/exponentialfunktionen-und-die-e-funktion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exponentialfunktionen und die e-Funktion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/natuerlicher-logarithmus-und-exponentialgleichungen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Natürlicher Logarithmus und Exponentialgleichungen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/trigonometrische-funktionen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trigonometrische Funktionen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/transformationen-von-funktionen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transformationen von Funktionen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/gebrochenrationale-funktionen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gebrochenrationale Funktionen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/funktionsscharen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Funktionsscharen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/umkehrfunktion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Umkehrfunktion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Differentialrechnung
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Differentialrechnung
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/aenderungsrate-und-ableitungsbegriff/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Änderungsrate und Ableitungsbegriff
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/ableitungsregeln/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ableitungsregeln
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/kurvendiskussion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kurvendiskussion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/tangente-und-normale/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tangente und Normale
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/extremwertprobleme/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extremwertprobleme
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/rekonstruktion-von-funktionen-steckbriefaufgaben/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rekonstruktion von Funktionen (Steckbriefaufgaben)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integralrechnung
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integralrechnung
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/integral-und-stammfunktion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integral und Stammfunktion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/flaechenberechnung-mit-integralen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flächenberechnung mit Integralen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/rekonstruktion-von-bestaenden-aus-aenderungsraten/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rekonstruktion von Beständen aus Änderungsraten
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/mittelwert-einer-funktion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mittelwert einer Funktion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/integralfunktion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integralfunktion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/uneigentliche-integrale/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uneigentliche Integrale
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/rotationskoerper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rotationskörper
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wachstum
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Wachstum
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/wachstumsmodelle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wachstumsmodelle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/differentialgleichungen-des-wachstums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Differentialgleichungen des Wachstums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geometrie
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Geometrie
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../geometrie/vektoren-und-rechenoperationen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vektoren und Rechenoperationen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../geometrie/lineare-gleichungssysteme-gauss-verfahren/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lineare Gleichungssysteme (Gauß-Verfahren)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../geometrie/skalarprodukt-betrag-und-winkel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skalarprodukt, Betrag und Winkel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../geometrie/vektorprodukt-kreuzprodukt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vektorprodukt (Kreuzprodukt)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../geometrie/geraden-im-raum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geraden im Raum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../geometrie/ebenen-und-ihre-darstellungsformen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ebenen und ihre Darstellungsformen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../geometrie/lagebeziehungen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lagebeziehungen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../geometrie/abstaende/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abstände
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../geometrie/schnittwinkel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schnittwinkel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../geometrie/spiegelung-und-projektion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spiegelung und Projektion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../geometrie/geometrische-koerper-im-raum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geometrische Körper im Raum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../geometrie/matrizen-und-uebergangsprozesse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matrizen und Übergangsprozesse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stochastik
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Stochastik
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../grundbegriffe-der-wahrscheinlichkeit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grundbegriffe der Wahrscheinlichkeit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../baumdiagramme-und-pfadregeln/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Baumdiagramme und Pfadregeln
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vierfeldertafel-und-bedingte-wahrscheinlichkeit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vierfeldertafel und bedingte Wahrscheinlichkeit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stochastische-unabhaengigkeit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stochastische Unabhängigkeit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kombinatorik-und-urnenmodelle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kombinatorik und Urnenmodelle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zufallsgroessen-erwartungswert-varianz-standardabweichung/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zufallsgrößen: Erwartungswert, Varianz, Standardabweichung
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bernoulli-Kette und Binomialverteilung
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bernoulli-Kette und Binomialverteilung
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Inhaltsverzeichnis">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Inhaltsverzeichnis
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Definition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#formeln-regeln" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formeln &amp; Regeln
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Formeln &amp; Regeln">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#umrechnen-auf-pxle-k-auswendig-konnen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Umrechnen auf \(P(X\le k)\) – auswendig können!
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#herleitung-intuition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Herleitung &amp; Intuition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interaktiv-ausprobieren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interaktiv ausprobieren
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#beispiel-schritt-fur-schritt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Beispiel Schritt für Schritt
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Beispiel Schritt für Schritt">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#beispiel-1-glucksrad-teil-b-mit-wtr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Beispiel 1 – Glücksrad (Teil B mit WTR)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#beispiel-2-ohne-taschenrechner-teil-a" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Beispiel 2 – ohne Taschenrechner (Teil A)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#beispiel-3-mindestanzahl-dreimal-mindestens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Beispiel 3 – Mindestanzahl („dreimal mindestens“)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#typische-fehler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Typische Fehler
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#abi-bezug" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Abi-Bezug
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#siehe-auch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Siehe auch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ubungsaufgaben" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Übungsaufgaben
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hypothesentests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hypothesentests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stetige-zufallsgroessen-und-dichtefunktionen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stetige Zufallsgrößen und Dichtefunktionen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../normalverteilung/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Normalverteilung
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sigma-regeln-und-prognoseintervalle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sigma-Regeln und Prognoseintervalle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mittelstufe
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Mittelstufe
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mittelstufe/potenzen-und-wurzeln/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Potenzen und Wurzeln
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mittelstufe/quadratische-funktionen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quadratische Funktionen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mittelstufe/quadratische-gleichungen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quadratische Gleichungen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mittelstufe/potenzfunktionen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Potenzfunktionen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mittelstufe/lineare-ungleichungen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lineare Ungleichungen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../aufgaben/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aufgaben
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Aufgaben
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aufgaben/iqb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abituraufgaben (IQB)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../klausuren/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Klausuren
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Klausuren
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../klausuren/aufgabenpaket-k1-k20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aufgabenpaket: alle Klausuraufgaben K1–K20
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../klausuren/binomialverteilung-optimierung/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Klausur: Binomialverteilung, Wahrscheinlichkeit & Optimierung
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../klausuren/quadratische-funktionen-potenzen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Klassenarbeit: Quadratische Funktionen, Potenzen & Potenzfunktionen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nachschlagen
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Nachschlagen
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../artikel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alle Artikel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../formelsammlung/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formelsammlung
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossar A–Z
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ueber/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Über dieses Wiki
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+          <div class="inhalt-links">
+
+<nav class="md-nav md-nav--secondary" aria-label="Inhaltsverzeichnis">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Inhaltsverzeichnis
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Definition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#formeln-regeln" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formeln &amp; Regeln
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Formeln &amp; Regeln">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#umrechnen-auf-pxle-k-auswendig-konnen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Umrechnen auf \(P(X\le k)\) – auswendig können!
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#herleitung-intuition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Herleitung &amp; Intuition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interaktiv-ausprobieren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interaktiv ausprobieren
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#beispiel-schritt-fur-schritt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Beispiel Schritt für Schritt
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Beispiel Schritt für Schritt">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#beispiel-1-glucksrad-teil-b-mit-wtr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Beispiel 1 – Glücksrad (Teil B mit WTR)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#beispiel-2-ohne-taschenrechner-teil-a" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Beispiel 2 – ohne Taschenrechner (Teil A)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#beispiel-3-mindestanzahl-dreimal-mindestens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Beispiel 3 – Mindestanzahl („dreimal mindestens“)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#typische-fehler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Typische Fehler
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#abi-bezug" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Abi-Bezug
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#siehe-auch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Siehe auch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ubungsaufgaben" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Übungsaufgaben
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav></div>
+        </div>
+      </div>
+    </div>
+  
+
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="bernoulli-kette-und-binomialverteilung">Bernoulli-Kette und Binomialverteilung<a class="headerlink" href="#bernoulli-kette-und-binomialverteilung" title="Permanent link">&para;</a></h1>
+<div class="admonition infobox">
+<p class="admonition-title">Bernoulli-Kette und Binomialverteilung</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gebiet</strong></td>
+<td>Stochastik</td>
+</tr>
+<tr>
+<td><strong>Niveau</strong></td>
+<td>Basisfach und Leistungsfach</td>
+</tr>
+<tr>
+<td><strong>Abitur</strong></td>
+<td>Teil A · Teil B · mündlich (BF)</td>
+</tr>
+<tr>
+<td><strong>Kernformel</strong></td>
+<td><span class="arithmatex">\(P(X=k)=\binom nk p^k(1-p)^{n-k}\)</span></td>
+</tr>
+<tr>
+<td><strong>Kennwerte</strong></td>
+<td><span class="arithmatex">\(\mu=np\)</span>, <span class="arithmatex">\(\;\sigma=\sqrt{np(1-p)}\)</span></td>
+</tr>
+<tr>
+<td><strong>Braucht</strong></td>
+<td><a href="../baumdiagramme-und-pfadregeln/">Baumdiagramme und Pfadregeln</a></td>
+</tr>
+<tr>
+<td><strong>Aufgaben</strong></td>
+<td>8 Aufgaben, siehe <em>Übungsaufgaben</em> unten</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Eine <strong>Bernoulli-Kette</strong> entsteht, wenn man ein Experiment mit nur zwei Ausgängen, Treffer oder Niete, <span class="arithmatex">\(n\)</span>-mal unabhängig wiederholt. Die Anzahl <span class="arithmatex">\(X\)</span> der Treffer ist dann <strong>binomialverteilt</strong>. Ihre Wahrscheinlichkeiten berechnet man mit der <strong>Bernoulli-Formel</strong>: Anzahl der passenden Pfade mal Wahrscheinlichkeit eines Pfades. Die Binomialverteilung ist die wichtigste Verteilung im Abitur und Grundlage für Hypothesentests.</p>
+<figure class="skizze"><img class="hell" alt="Histogramm der Binomialverteilung B(10; 0,3)" src="../../bilder/fig_binomial.svg" loading="lazy"><img class="dunkel" alt="Histogramm der Binomialverteilung B(10; 0,3)" src="../../bilder/fig_binomial_dunkel.svg" loading="lazy"><figcaption>Histogramm der Binomialverteilung B(10; 0,3)</figcaption></figure>
+<h2 id="definition">Definition<a class="headerlink" href="#definition" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Ein <strong>Bernoulli-Experiment</strong> hat genau zwei Ausgänge: Treffer (Wahrscheinlichkeit <span class="arithmatex">\(p\)</span>) und Niete (<span class="arithmatex">\(1-p\)</span>).</li>
+<li>Eine <strong>Bernoulli-Kette der Länge <span class="arithmatex">\(n\)</span></strong> ist die <span class="arithmatex">\(n\)</span>-fache Wiederholung eines Bernoulli-Experiments, wobei die Durchführungen <strong>unabhängig</strong> sind und <span class="arithmatex">\(p\)</span> <strong>gleich bleibt</strong>.</li>
+<li>Die Zufallsgröße <span class="arithmatex">\(X\)</span> = „Anzahl der Treffer“ heißt dann <strong>binomialverteilt</strong> mit den Parametern <span class="arithmatex">\(n\)</span> und <span class="arithmatex">\(p\)</span>; kurz <span class="arithmatex">\(X\sim B(n;p)\)</span>.</li>
+</ul>
+<h2 id="formeln-regeln">Formeln &amp; Regeln<a class="headerlink" href="#formeln-regeln" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Formel</th>
+<th>Bemerkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bernoulli-Formel</td>
+<td><span class="arithmatex">\(P(X=k)=\dbinom nk\,p^k\,(1-p)^{n-k}\)</span></td>
+<td>genau <span class="arithmatex">\(k\)</span> Treffer</td>
+</tr>
+<tr>
+<td>Binomialkoeffizient</td>
+<td><span class="arithmatex">\(\dbinom nk=\dfrac{n!}{k!\,(n-k)!}\)</span></td>
+<td>Anzahl der Pfade mit <span class="arithmatex">\(k\)</span> Treffern</td>
+</tr>
+<tr>
+<td>Erwartungswert</td>
+<td><span class="arithmatex">\(\mu=E(X)=n\cdot p\)</span></td>
+<td>„im Mittel“ erwartete Trefferzahl</td>
+</tr>
+<tr>
+<td>Standardabweichung</td>
+<td><span class="arithmatex">\(\sigma=\sqrt{n\,p\,(1-p)}\)</span></td>
+<td>typische Streuung um <span class="arithmatex">\(\mu\)</span></td>
+</tr>
+<tr>
+<td>kumuliert</td>
+<td><span class="arithmatex">\(P(X\le k)\)</span></td>
+<td>im Teil B mit dem Taschenrechner</td>
+</tr>
+</tbody>
+</table>
+<h3 id="umrechnen-auf-pxle-k-auswendig-konnen">Umrechnen auf <span class="arithmatex">\(P(X\le k)\)</span> – auswendig können!<a class="headerlink" href="#umrechnen-auf-pxle-k-auswendig-konnen" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>gesucht</th>
+<th>umgeschrieben</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(P(X&lt;k)\)</span></td>
+<td><span class="arithmatex">\(P(X\le k-1)\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(P(X\ge k)\)</span></td>
+<td><span class="arithmatex">\(1-P(X\le k-1)\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(P(X&gt;k)\)</span></td>
+<td><span class="arithmatex">\(1-P(X\le k)\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(P(a\le X\le b)\)</span></td>
+<td><span class="arithmatex">\(P(X\le b)-P(X\le a-1)\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition success">
+<p><strong>Checkliste „Ist das binomial?“</strong> Nur zwei Ausgänge? Feste Anzahl <span class="arithmatex">\(n\)</span>? <span class="arithmatex">\(p\)</span> bei jeder Durchführung gleich? Durchführungen unabhängig? – Ziehen <strong>ohne Zurücklegen</strong> ist streng genommen nicht binomial; bei sehr großer Gesamtheit (z. B. Stichprobe aus einer Großproduktion) rechnet man trotzdem näherungsweise so.</p>
+</div>
+<h2 id="herleitung-intuition">Herleitung &amp; Intuition<a class="headerlink" href="#herleitung-intuition" title="Permanent link">&para;</a></h2>
+<p><strong>Woher kommt die Formel?</strong> Bei <span class="arithmatex">\(n=3\)</span> Würfen mit genau <span class="arithmatex">\(k=2\)</span> Treffern gibt es die Pfade TTN, TNT, NTT. Jeder hat dieselbe Wahrscheinlichkeit <span class="arithmatex">\(p^2(1-p)^1\)</span> (1. Pfadregel). Die Anzahl dieser Pfade ist <span class="arithmatex">\(\binom32=3\)</span> (Auswahl der 2 Treffer-Positionen aus 3). Summenregel: <span class="arithmatex">\(P(X=2)=3\cdot p^2(1-p)\)</span>. Allgemein: <span class="arithmatex">\(\binom nk\)</span> Pfade, jeder mit <span class="arithmatex">\(p^k(1-p)^{n-k}\)</span>.</p>
+<p><strong>Histogramm lesen:</strong> Jede Säule ist eine Wahrscheinlichkeit <span class="arithmatex">\(P(X=k)\)</span>, alle Säulen zusammen ergeben 1. Die höchste Säule liegt beim Erwartungswert <span class="arithmatex">\(\mu=n\cdot p\)</span> oder direkt daneben. Je größer <span class="arithmatex">\(\sigma\)</span>, desto breiter und flacher die Verteilung.</p>
+<p><strong>Warum <span class="arithmatex">\(\mu=n\cdot p\)</span>?</strong> Trifft man im Schnitt bei jedem Versuch „<span class="arithmatex">\(p\)</span> Treffer“, sind es nach <span class="arithmatex">\(n\)</span> Versuchen im Schnitt <span class="arithmatex">\(n\cdot p\)</span>.</p>
+<h2 id="interaktiv-ausprobieren">Interaktiv ausprobieren<a class="headerlink" href="#interaktiv-ausprobieren" title="Permanent link">&para;</a></h2>
+<p>Stell <span class="arithmatex">\(n\)</span> und <span class="arithmatex">\(p\)</span> ein und beobachte, wie das Histogramm wandert. Mit <span class="arithmatex">\(k\)</span> liest man <span class="arithmatex">\(P(X=k)\)</span> und <span class="arithmatex">\(P(X\le k)\)</span> ab.</p>
+<div class="graph" data-graph="binomial"></div>
+
+<h2 id="beispiel-schritt-fur-schritt">Beispiel Schritt für Schritt<a class="headerlink" href="#beispiel-schritt-fur-schritt" title="Permanent link">&para;</a></h2>
+<h3 id="beispiel-1-glucksrad-teil-b-mit-wtr">Beispiel 1 – Glücksrad (Teil B mit WTR)<a class="headerlink" href="#beispiel-1-glucksrad-teil-b-mit-wtr" title="Permanent link">&para;</a></h3>
+<p>Ein Glücksrad zeigt mit <span class="arithmatex">\(p=0{,}3\)</span> „Gewinn“. Es wird 10-mal gedreht; <span class="arithmatex">\(X\)</span> = Anzahl Gewinne, <span class="arithmatex">\(X\sim B(10;0{,}3)\)</span>.</p>
+<ol>
+<li><strong>Genau 2 Gewinne:</strong> <span class="arithmatex">\(P(X=2)=\binom{10}{2}\cdot0{,}3^2\cdot0{,}7^8=45\cdot0{,}09\cdot0{,}7^8\approx0{,}233\)</span>.</li>
+<li><strong>Höchstens 2 Gewinne:</strong> <span class="arithmatex">\(P(X\le2)\approx0{,}383\)</span> (WTR, kumuliert; im Bild blau).</li>
+<li><strong>Mindestens 3 Gewinne:</strong> <span class="arithmatex">\(P(X\ge3)=1-P(X\le2)\approx0{,}617\)</span>.</li>
+<li><strong>Zwischen 2 und 4 Gewinnen:</strong> <span class="arithmatex">\(P(2\le X\le4)=P(X\le4)-P(X\le1)\approx0{,}700\)</span>.</li>
+<li><strong>Kennwerte:</strong> <span class="arithmatex">\(\mu=10\cdot0{,}3=3\)</span>, <span class="arithmatex">\(\;\sigma=\sqrt{10\cdot0{,}3\cdot0{,}7}=\sqrt{2{,}1}\approx1{,}45\)</span>.</li>
+</ol>
+<h3 id="beispiel-2-ohne-taschenrechner-teil-a">Beispiel 2 – ohne Taschenrechner (Teil A)<a class="headerlink" href="#beispiel-2-ohne-taschenrechner-teil-a" title="Permanent link">&para;</a></h3>
+<p>Ein Würfel wird viermal geworfen. Treffer ist „1 oder 2“, also <span class="arithmatex">\(p=\frac13\)</span>. Wie wahrscheinlich ist genau ein Treffer?</p>
+<ol>
+<li><span class="arithmatex">\(P(X=1)=\binom41\cdot\frac13\cdot\left(\frac23\right)^3=4\cdot\frac13\cdot\frac{8}{27}=\frac{32}{81}\)</span>.</li>
+</ol>
+<h3 id="beispiel-3-mindestanzahl-dreimal-mindestens">Beispiel 3 – Mindestanzahl („dreimal mindestens“)<a class="headerlink" href="#beispiel-3-mindestanzahl-dreimal-mindestens" title="Permanent link">&para;</a></h3>
+<p>Wie oft muss man mindestens würfeln, um mit mindestens 90 % Wahrscheinlichkeit mindestens eine Sechs zu erhalten?</p>
+<ol>
+<li>Gegenereignis: <span class="arithmatex">\(P(\text{mind. eine 6})=1-\left(\frac56\right)^n\ge0{,}9\)</span>.</li>
+<li>Umformen: <span class="arithmatex">\(\left(\frac56\right)^n\le0{,}1\)</span>.</li>
+<li>Logarithmieren: <span class="arithmatex">\(n\cdot\ln\frac56\le\ln0{,}1\)</span>. Da <span class="arithmatex">\(\ln\frac56&lt;0\)</span>, <strong>dreht sich das Ungleichheitszeichen</strong>: <span class="arithmatex">\(n\ge\dfrac{\ln0{,}1}{\ln\frac56}\approx12{,}6\)</span>.</li>
+<li>Ergebnis: mindestens <strong>13</strong> Würfe.</li>
+</ol>
+<h2 id="typische-fehler">Typische Fehler<a class="headerlink" href="#typische-fehler" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Binomialkoeffizient vergessen:</strong> <span class="arithmatex">\(p^k(1-p)^{n-k}\)</span> ist nur die Wahrscheinlichkeit <strong>eines</strong> Pfades.</li>
+<li><strong>„Mindestens“ falsch umgerechnet:</strong> <span class="arithmatex">\(P(X\ge3)=1-P(X\le2)\)</span>, nicht <span class="arithmatex">\(1-P(X\le3)\)</span>.</li>
+<li><strong><span class="arithmatex">\(&lt;\)</span> und <span class="arithmatex">\(\le\)</span> verwechselt:</strong> <span class="arithmatex">\(P(X&lt;5)=P(X\le4)\)</span>.</li>
+<li><strong>Bedingungen nicht geprüft:</strong> Ändert sich <span class="arithmatex">\(p\)</span> (ohne Zurücklegen bei kleiner Urne), ist <span class="arithmatex">\(X\)</span> nicht binomialverteilt.</li>
+<li><strong>Ungleichung beim Teilen durch <span class="arithmatex">\(\ln\)</span> einer Zahl kleiner 1 nicht umgedreht</strong> (Beispiel 3).</li>
+<li><strong><span class="arithmatex">\(n\)</span> und <span class="arithmatex">\(k\)</span> im WTR vertauscht</strong> oder kumulierte statt einzelne Wahrscheinlichkeit gewählt.</li>
+</ul>
+<h2 id="abi-bezug">Abi-Bezug<a class="headerlink" href="#abi-bezug" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Teil A:</strong> Bernoulli-Formel mit kleinem <span class="arithmatex">\(n\)</span> und einfachen Brüchen; Terme deuten: „Beschreiben Sie ein Ereignis, dessen Wahrscheinlichkeit durch <span class="arithmatex">\(\binom{5}{2}\,0{,}2^2\,0{,}8^3\)</span> gegeben ist“ ⇒ „genau 2 Treffer bei 5 Versuchen mit <span class="arithmatex">\(p=0{,}2\)</span>“.</li>
+<li><strong>Teil B:</strong> kumulierte Wahrscheinlichkeiten mit dem WTR, Mindestanzahl <span class="arithmatex">\(n\)</span> bestimmen, <span class="arithmatex">\(p\)</span> aus Bedingungen ermitteln, Erwartungswert interpretieren; im Leistungsfach Grundlage für <a href="../hypothesentests/">Hypothesentests</a> und <a href="../sigma-regeln-und-prognoseintervalle/">Sigma-Regeln und Prognoseintervalle</a>.</li>
+<li>Grundlagen: <a href="../baumdiagramme-und-pfadregeln/">Baumdiagramme und Pfadregeln</a>, <a href="../kombinatorik-und-urnenmodelle/">Kombinatorik und Urnenmodelle</a>, <a href="../zufallsgroessen-erwartungswert-varianz-standardabweichung/">Zufallsgrößen: Erwartungswert, Varianz, Standardabweichung</a>.</li>
+</ul>
+<h2 id="siehe-auch">Siehe auch<a class="headerlink" href="#siehe-auch" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../baumdiagramme-und-pfadregeln/">Baumdiagramme und Pfadregeln</a></li>
+<li><a href="../kombinatorik-und-urnenmodelle/">Kombinatorik und Urnenmodelle</a></li>
+<li><a href="../zufallsgroessen-erwartungswert-varianz-standardabweichung/">Zufallsgrößen: Erwartungswert, Varianz, Standardabweichung</a></li>
+<li><a href="../stochastische-unabhaengigkeit/">Stochastische Unabhängigkeit</a></li>
+<li><a href="../hypothesentests/">Hypothesentests</a></li>
+<li><a href="../normalverteilung/">Normalverteilung</a></li>
+<li><a href="../sigma-regeln-und-prognoseintervalle/">Sigma-Regeln und Prognoseintervalle</a></li>
+</ul>
+<h2 id="ubungsaufgaben">Übungsaufgaben<a class="headerlink" href="#ubungsaufgaben" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../aufgaben/s7/">S7 – Bernoulli-Formel ohne Taschenrechner</a></li>
+<li><a href="../../aufgaben/s7-lf/">S7-LF – Binomialverteilung: Symmetrie und Parameter</a></li>
+<li><a href="../../aufgaben/s2/">S2 – Term deuten</a></li>
+<li><a href="../../aufgaben/s2-lf/">S2-LF – Terme deuten und p bestimmen</a></li>
+<li><a href="../../aufgaben/s8/">S8 – Defekte Bauteile</a></li>
+<li><a href="../../aufgaben/s8-lf/">S8-LF – Defekte Bauteile: Mindest-p</a></li>
+<li><a href="../../aufgaben/s4-lf/">S4-LF – Glücksrad: optimale Trefferwahrscheinlichkeit</a></li>
+<li><a href="../../aufgaben/s10/">S10 – Mit oder ohne Zurücklegen?</a></li>
+</ul>
+<p><strong>Weitere Aufgaben zu diesem Thema:</strong></p>
+<p><em>Basisfach</em></p>
+<ul>
+<li><a href="../../aufgaben/k1-bf/">K1-BF – Münzwurf: Term und σ-Umgebung</a></li>
+<li><a href="../../aufgaben/k2-bf/">K2-BF – Zwei besondere Würfel</a></li>
+<li><a href="../../aufgaben/k4-bf/">K4-BF – Streaming-Abos: kumulierte Wahrscheinlichkeiten</a></li>
+<li><a href="../../aufgaben/k5-bf/">K5-BF – Beschädigte Pakete</a></li>
+<li><a href="../../aufgaben/k6-bf/">K6-BF – Multiple-Choice-Test: Raten</a></li>
+<li><a href="../../aufgaben/k17-bf/">K17-BF – Raten beim Multiple-Choice-Test</a></li>
+<li><a href="../../aufgaben/k18-bf/">K18-BF – Keimende Samen</a></li>
+<li><a href="../../aufgaben/k19-bf/">K19-BF – Wie viele Lose? Welches k?</a></li>
+</ul>
+<p><em>Leistungsfach</em></p>
+<ul>
+<li><a href="../../aufgaben/k1-lf/">K1-LF – Histogramm ablesen: halbe σ-Umgebung</a></li>
+<li><a href="../../aufgaben/k4-lf/">K4-LF – Streaming-Abos: Binomialverteilung und Vierfeldertafel</a></li>
+<li><a href="../../aufgaben/k5-lf/">K5-LF – Beschädigte Pakete: gesuchtes n</a></li>
+<li><a href="../../aufgaben/k6-lf/">K6-LF – Aus μ und σ auf n und p schließen</a></li>
+<li><a href="../../aufgaben/k17-lf/">K17-LF – Terme deuten und aufstellen</a></li>
+<li><a href="../../aufgaben/k18-lf/">K18-LF – Ausschuss in der Produktion</a></li>
+<li><a href="../../aufgaben/k19-lf/">K19-LF – Überbuchter Bus und gesuchtes p</a></li>
+<li><a href="../../aufgaben/s21-lf/">S21-LF – Näherung der Binomialverteilung</a></li>
+</ul>
+<p><strong>Aus dem Abitur:</strong> <a href="../../aufgaben/iqb/?thema=Bernoulli-Kette%20und%20Binomialverteilung">66 Originalaufgaben des IQB zu diesem Thema</a></p>
+<hr />
+<p>Kategorien: Stochastik · Verteilungen · Basisfach · Leistungsfach · Zurück zur <a href="../../">Startseite</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Zurück zum Seitenanfang
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "In Zwischenablage kopiert", "clipboard.copy": "In Zwischenablage kopieren", "search.result.more.one": "1 weiteres Suchergebnis auf dieser Seite", "search.result.more.other": "# weitere Suchergebnisse auf dieser Seite", "search.result.none": "Keine Suchergebnisse", "search.result.one": "1 Suchergebnis", "search.result.other": "# Suchergebnisse", "search.result.placeholder": "Suchbegriff eingeben", "search.result.term.missing": "Es fehlt", "select.version": "Version ausw\u00e4hlen"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/katex/katex.min.js"></script>
+      
+        <script src="../../assets/wiki.js"></script>
+      
+        <script src="../../assets/graph.js"></script>
+      
+    
+  </body>
+</html>
